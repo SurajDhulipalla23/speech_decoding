@@ -3,9 +3,10 @@
     python scripts/download_data.py podcast          # open S3 bucket, no account needed
     python scripts/download_data.py b2t25            # see below
 
-Dryad only serves files to signed-in users. Either set DRYAD_TOKEN (an API token from your
-Dryad account page) or download the listed files in a browser into data/raw/<dataset>/ and
-run this script again: it verifies and unpacks whatever is already there.
+Dryad only serves files to signed-in users, and new accounts cannot download for up to three
+weeks. Either set DRYAD_TOKEN (an API token from your Dryad account page) or put the listed
+files into data/raw/<dataset>/ and run this script again: it verifies them against the SHA-256
+Dryad publishes and unpacks them. A copy from elsewhere passes only if it is byte-identical.
 """
 
 from __future__ import annotations

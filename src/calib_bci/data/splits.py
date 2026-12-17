@@ -5,7 +5,9 @@ Rules
 * The last `heldout_frac` of each participant's sessions by date are held out. The sessions
   just before them are `val`: stand-ins for held-out sessions during development.
 * Inside an evaluation session, the first part in recording order is the calibration pool and
-  the rest is the test set. Test sentences whose text also occurs in the pool are dropped.
+  the rest is the test set. Pool sentences whose text also occurs in the test set are dropped.
+  The pool gives way, not the test set, because T15 has sessions whose last block repeats an
+  earlier one (2025-03-14): dropping from the test set would leave 2 sentences to score.
 * Any training sentence whose text occurs in an evaluation test set is removed. For the
   podcast data, where everyone heard the same story, this is what keeps the test part of the
   story out of pretraining.
@@ -50,12 +52,12 @@ def make_manifest(store: Store, dataset: str, shared_stimulus: bool = False, **r
                 sessions[s.name] = {"train": ids[:cut], "monitor": ids[cut:]}
             else:
                 cut = len(ids) - max(1, round(rule["test_frac"] * len(ids)))
-                seen = {normalise_text(t.text) for t in s.trials[:cut]}
-                test = [t.id for t in s.trials[cut:] if normalise_text(t.text) not in seen]
+                held = {normalise_text(t.text) for t in s.trials[cut:]}
+                pool = [t.id for t in s.trials[:cut] if normalise_text(t.text) not in held]
                 sessions[s.name] = {
-                    "pool": ids[:cut],
-                    "test": test,
-                    "dropped_for_overlap": len(ids) - cut - len(test),
+                    "pool": pool,
+                    "test": ids[cut:],
+                    "dropped_for_overlap": cut - len(pool),
                 }
     return {
         "dataset": dataset,

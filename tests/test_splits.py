@@ -21,14 +21,15 @@ def test_calibration_and_test_never_share_a_sentence(tiny, stage):
         assert not texts(plan.train + plan.monitor + plan.own_history) & texts(e.test)
 
 
-def test_repeated_sentence_is_dropped_from_test(tmp_path):
+def test_repeated_sentence_is_dropped_from_pool(tmp_path):
     generate(tmp_path, participants=1, sessions=3, trials=20, channels=8, latent=4)
     store = Store(tmp_path)
     last = store[sorted(store.sessions)[-1]]
     object.__setattr__(last.trials[-1], "text", last.trials[0].text.upper() + "!")
     entry = make_manifest(store, "x")["sessions"][last.name]
     assert entry["dropped_for_overlap"] == 1
-    assert last.trials[-1].id not in entry["test"]
+    assert last.trials[-1].id in entry["test"]
+    assert last.trials[0].id not in entry["pool"]
 
 
 def test_heldout_sessions_are_latest_and_unused_in_training(tiny):

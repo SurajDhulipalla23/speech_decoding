@@ -26,8 +26,10 @@ Created by `scripts/make_splits.py` and committed under `splits/` before any tra
 
 - Held out: the last 20% of each participant's sessions by date.
 - Validation: the 15% of sessions just before those.
-- Within an evaluation session: first 70% of trials are the pool, last 30% the test set. Test
-  sentences whose text appears in the pool are dropped.
+- Within an evaluation session: first 70% of trials are the pool, last 30% the test set. Pool
+  sentences whose text appears in the test set are dropped. This was changed from dropping the
+  test copies on 17 December 2026, from sentence text alone and before any model had seen an
+  evaluation session: session 2025-03-14 would otherwise have kept 2 test sentences.
 - Training sentences whose text appears in any evaluation test set are dropped.
 
 For T15 the held-out sessions are 2024-07-19, 2024-07-21, 2024-07-28, 2025-01-10, 2025-01-12,
