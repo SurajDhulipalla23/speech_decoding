@@ -1,0 +1,5 @@
+selector,sessions,auc_diff,auc_lo,auc_hi,p,sentences_saved,sentences_saved_lo,sentences_saved_hi,minutes_saved,minutes_saved_lo,minutes_saved_hi,sessions_reaching_target
+coverage,4,-0.0019,-0.0043,0.0013,0.375,0.0807,0.0,0.242,-0.3295,-0.5236,0.0479,3
+info_gain,4,-0.0017,-0.0062,0.0037,0.625,0.2335,0.0,0.519,-0.0752,-0.4838,0.3443,4
+longest,4,-0.0016,-0.0055,0.003,0.625,0.0807,0.0,0.242,-0.3558,-0.5708,0.0161,3
+uncertainty,4,-0.0009,-0.0065,0.0054,0.75,0.0311,-0.1488,0.242,-0.3407,-0.5922,0.0796,3

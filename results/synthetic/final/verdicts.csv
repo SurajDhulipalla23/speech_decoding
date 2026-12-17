@@ -1,0 +1,5 @@
+id,measure,estimate,lo,hi,threshold,sessions,verdict,evidence
+RQ1,PER at 10 min / full-history PER,,,,1.2,0,inconclusive,none (synthetic data)
+RQ2,sentences saved by uncertainty vs random,0.0311,-0.1488,0.242,0.25,3,not supported,none (synthetic data)
+RQ3,"relative PER increase, channel_dropout=0.25",10.7526,5.5611,15.9441,0.2,4,not supported,none (synthetic data)
+RQ3,"relative PER increase, feature_bits=6",0.334,0.1172,0.6251,0.2,4,inconclusive,none (synthetic data)
