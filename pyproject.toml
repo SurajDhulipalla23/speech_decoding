@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calib-bci"
+version = "0.1.0"
+description = "Calibration-efficient cross-subject speech decoding"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "torch>=2.4",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "h5py>=3.10",
+  "pyyaml>=6.0",
+  "matplotlib>=3.8",
+  "cmudict>=1.0",
+]
+
+[project.optional-dependencies]
+podcast = ["mne>=1.6"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+ignore = ["B905", "E501"]  # the formatter owns line length
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

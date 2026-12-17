@@ -1,0 +1,15 @@
+# Held-out person on surface recordings: nine folds, listening task.
+base: default.yaml
+name: podcast
+protocol: heldout_person
+heldout_participant: all
+data:
+  roots: [data/processed/podcast]
+  manifests: [splits/podcast.json]
+model:
+  shared_dim: 128
+  patch: 10
+  stride: 2                 # natural speech is too fast for CTC at one token per 80 ms
+  transformer: {dim: 256, layers: 4, heads: 4, window: 250}
+pretrain: {steps: 15000, eval_every: 1000, batch_size: 32}
+stress: {drift_sessions: 0, channel_budget: [64, 32, 16], chunk_ms: 80}

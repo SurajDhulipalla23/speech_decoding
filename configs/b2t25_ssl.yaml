@@ -1,0 +1,4 @@
+# Ablation: masked-reconstruction stage before CTC training.
+base: b2t25.yaml
+name: b2t25_ssl
+pretrain: {ssl: {enabled: true}}

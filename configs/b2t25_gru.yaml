@@ -1,0 +1,5 @@
+# Ablation: matched-size GRU encoder.
+base: b2t25.yaml
+name: b2t25_gru
+model: {encoder: gru}
+calibrate: {lora: {enabled: false}}

@@ -1,0 +1,69 @@
+# Shared defaults. Other configs inherit from this one through `base:`.
+stage: dev                  # dev = validation sessions; final = held-out (needs a frozen prereg)
+protocol: heldout_session   # or heldout_person, with heldout_participant set
+seeds: [0, 1, 2, 3, 4]
+device: auto
+
+data:
+  smooth_std: 2             # in bins
+  causal: true              # past-only smoothing, so offline and streaming results agree
+  augment: {white_noise: 1.0, offset: 0.2, random_cut: 3, channel_drop: 0.0}
+
+model:
+  encoder: transformer      # or gru
+  shared_dim: 512
+  patch: 14                 # 280 ms of context per token
+  stride: 4                 # one token per 80 ms
+  input_dropout: 0.2
+  dropout: 0.3
+  transformer: {dim: 512, layers: 6, heads: 8, window: 125}   # window = 10 s
+  gru: {dim: matched, layers: 5}                              # same parameter count
+
+pretrain:
+  steps: 60000
+  batch_size: 64
+  sessions_per_batch: 4
+  lr: 0.0005
+  adapter_lr: 0.001
+  weight_decay: 0.01
+  warmup: 1000
+  clip: 1.0
+  amp: true
+  eval_every: 2000
+  monitor_max: 400
+  session_fraction: 1.0
+  ceiling: true
+  # Restart when, from this fraction of training on, one person is above `worst` PER while the
+  # best is below `ratio` times that. See pretrain.train.
+  collapse: {at: 0.5, worst: 0.6, ratio: 0.5, retries: 3}
+  ssl: {enabled: false, steps: 20000, mask_fraction: 0.3, span: 4}
+
+calibrate:
+  n: [5, 10, 20, 40, 80, 160]
+  batch_size: 16
+  warmup: 20
+  clip: 1.0
+  adapter: {steps: 300, adapter_lr: 0.001, anchor: 0.002}
+  lora: {enabled: true, steps: 300, adapter_lr: 0.001, lr: 0.0005, rank: 8, alpha: 16, anchor: 0.002}
+  full: {steps: 300, adapter_lr: 0.001, lr: 0.0001}
+  scratch: {steps: 1500, adapter_lr: 0.001, lr: 0.0005, weight_decay: 0.01}
+
+active:
+  selectors: [coverage, uncertainty, info_gain, longest]
+  round_size: 5
+  ensemble: 4
+  refit_steps: 100
+  prior_strength: 10
+  length_power: 0.0
+
+lm: {enabled: true, lexicon: cmudict, beam: 40, lm_weight: 0.8, word_bonus: 0.5, at_n: [10, 40, 160]}
+
+stress:
+  n: 80
+  selector: random          # switch to the best selector once validation results are in
+  chunk_ms: 80
+  channel_dropout: [0.1, 0.25, 0.5]
+  feature_bits: [8, 6, 4]
+  channel_budget: [128, 64, 32]
+  drift_sessions: 5
+  robust_rerun: true

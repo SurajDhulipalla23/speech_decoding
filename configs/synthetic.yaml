@@ -1,0 +1,29 @@
+# Pipeline check on generated data. Its numbers say nothing about real recordings.
+base: default.yaml
+name: synthetic
+synthetic: true
+stage: final
+seeds: [0, 1]
+device: cpu
+data:
+  roots: [data/processed/synthetic]
+  manifests: [splits/synthetic.json]
+  smooth_std: 1
+  augment: {white_noise: 0.3, offset: 0.1, random_cut: 2}
+model:
+  shared_dim: 32
+  patch: 6
+  stride: 2
+  input_dropout: 0.1
+  dropout: 0.1
+  transformer: {dim: 64, layers: 2, heads: 4, window: 50}
+pretrain: {steps: 1200, batch_size: 32, lr: 0.002, adapter_lr: 0.004, warmup: 100, eval_every: 300}
+calibrate:
+  n: [5, 10, 20, 40]
+  adapter: {steps: 120, adapter_lr: 0.005}
+  lora: {steps: 120, adapter_lr: 0.005, lr: 0.002}
+  full: {steps: 120, adapter_lr: 0.005, lr: 0.001}
+  scratch: {steps: 400, adapter_lr: 0.004, lr: 0.002}
+active: {ensemble: 3, refit_steps: 40}
+lm: {lexicon: train, at_n: [10, 40]}
+stress: {n: 40, channel_budget: [12, 8, 4]}

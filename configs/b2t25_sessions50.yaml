@@ -1,0 +1,4 @@
+# Ablation: 50% of the pretraining sessions (evenly spaced, always keeping the latest).
+base: b2t25.yaml
+name: b2t25_sessions50
+pretrain: {session_fraction: 0.50, ceiling: false}

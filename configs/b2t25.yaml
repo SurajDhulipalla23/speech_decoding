@@ -1,0 +1,6 @@
+# Main experiment: T15, held-out sessions.
+base: default.yaml
+name: b2t25
+data:
+  roots: [data/processed/b2t25]
+  manifests: [splits/b2t25.json]

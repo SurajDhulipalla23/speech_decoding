@@ -1,0 +1,21 @@
+# Week 2: the released RNN baseline's architecture and optimiser settings
+# (Neuroprosthetics-Lab/nejm-brain-to-text, model_training/rnn_args.yaml).
+# Its README reports 10.1% validation phoneme error over all 45 sessions. This run never sees
+# held-out sessions, so compare per-session numbers, not the aggregate.
+base: b2t25.yaml
+name: b2t25_baseline
+seeds: [0]
+data: {causal: false}
+model:
+  encoder: gru
+  dropout: 0.4
+  gru: {dim: 768, layers: 5}
+pretrain:
+  steps: 120000
+  lr: 0.005
+  adapter_lr: 0.005
+  weight_decay: 0.001
+  clip: 10
+  eps: 0.1
+  ceiling: false
+calibrate: {lora: {enabled: false}}

@@ -1,0 +1,8 @@
+# Exploratory: pretrain on T12, calibrate on T15, and the reverse.
+base: default.yaml
+name: b2t_cross
+protocol: heldout_person
+heldout_participant: [t12, t15]
+data:
+  roots: [data/processed/b2t24, data/processed/b2t25]
+  manifests: [splits/b2t24.json, splits/b2t25.json]
